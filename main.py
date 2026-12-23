@@ -9,6 +9,10 @@ import os
 
 LINE = "My five alarms unionized overnight and went on strike, so I respected the picket line and stayed in bed."
 
+# The contest expects exactly one line of 104 characters; guard the
+# constant so a future typo cannot silently change the entry.
+assert len(LINE) == 104, f"excuse must be 104 chars, got {len(LINE)}"
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
